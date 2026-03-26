@@ -20,8 +20,8 @@ async def main():
             if d:
                 domains.append(d)
 
-    print(f'Incarc website-uri din {csv_path}...')
-    print(f'  -> {len(domains)} site-uri de crawlat')
+    print(f'Loading websites from {csv_path}...')
+    print(f'  -> {len(domains)} sites to crawl')
 
     results: list[dict] = []
     queue: asyncio.Queue = asyncio.Queue()
@@ -33,7 +33,8 @@ async def main():
     connector = aiohttp.TCPConnector(limit=CONCURRENCY, limit_per_host=2,
                                      enable_cleanup_closed=True)
     async with aiohttp.ClientSession(connector=connector) as session:
-        pbar = tqdm(total=len(domains), desc='Crawling', unit='site')
+        pbar = tqdm(total=len(domains), desc='Crawling', unit='site',
+                    mininterval=2, miniters=5)
         workers = [asyncio.create_task(crawl_worker(session, queue, results, pbar))
                    for _ in range(CONCURRENCY)]
 
@@ -54,17 +55,17 @@ async def main():
     with_social = sum(1 for r in results if r['social_links'])
     with_address = sum(1 for r in results if r['address'])
 
-    print(f'Finalizat in {elapsed:.1f} secunde')
+    print(f'Finished in {elapsed:.1f} seconds')
     print('=' * 50)
-    print('ANALIZA REZULTATE')
+    print('RESULTS ANALYSIS')
     print('=' * 50)
-    print(f'Total website-uri:        {total}')
-    print(f'Crawlate cu succes:       {success} ({100*success/total:.1f}%)')
-    print(f'Cu numere de telefon:     {with_phones} ({100*with_phones/total:.1f}%)')
-    print(f'Cu linkuri social media:  {with_social} ({100*with_social/total:.1f}%)')
-    print(f'Cu adresa:                {with_address} ({100*with_address/total:.1f}%)')
+    print(f'Total websites:           {total}')
+    print(f'Successfully crawled:     {success} ({100*success/total:.1f}%)')
+    print(f'With phone numbers:       {with_phones} ({100*with_phones/total:.1f}%)')
+    print(f'With social media links:  {with_social} ({100*with_social/total:.1f}%)')
+    print(f'With address:             {with_address} ({100*with_address/total:.1f}%)')
     print('=' * 50)
-    print(f'\nRezultatele au fost salvate in {output_path}')
+    print(f'\nResults saved to {output_path}')
 
 
 if __name__ == '__main__':
