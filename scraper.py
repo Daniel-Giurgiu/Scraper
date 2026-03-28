@@ -47,7 +47,6 @@ def clean_phone(raw: str) -> str | None:
         return None
     return raw.strip()
 
-
 def extract_phones(soup: BeautifulSoup, text: str) -> set[str]:
     phones: set[str] = set()
 
@@ -66,7 +65,6 @@ def extract_phones(soup: BeautifulSoup, text: str) -> set[str]:
                 phones.add(cleaned)
 
     return phones
-
 
 def extract_social_links(soup: BeautifulSoup, base_url: str) -> set[str]:
     socials: set[str] = set()

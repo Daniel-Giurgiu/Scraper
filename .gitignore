@@ -1,4 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-csv_files/
+csv_files/results.json
+csv_files/api_test_results.json
+csv_files/scraped_results.json

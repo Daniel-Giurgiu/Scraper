@@ -1,0 +1,8 @@
+aiohttp==3.13.3
+beautifulsoup4==4.14.3
+elasticsearch==8.19.3
+fastapi==0.135.2
+lxml==6.0.2
+requests==2.33.0
+tqdm==4.67.3
+uvicorn==0.42.0
