@@ -38,7 +38,7 @@ sample-websites-company-names.csv ─────────────┐    
 
 ```bash
 # Clone and enter the project
-git clone <your-repo-url>
+git clone https://github.com/Daniel-Giurgiu/Scraper.git
 cd scraper2
 
 # Create virtual environment and install dependencies
